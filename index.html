@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Baras: otázky na chemika, kalkulačky a termíny">
+<meta property="og:description" content="Všechno k nátěru na jednom místě. Odkaz zůstává stejný.">
+<title>Baras: co teď a co dál</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* Nápad: pohled napůl nad vodou, napůl pod ní. Nahoře loď se jménem, nadpis stojí na podvodním nátěru,
+   pod trupem visí na lanech bílé desky s obsahem, stejně jako zkušební destičky u mola.
+   Barvy: moře, bílý bok, červenohnědý nátěr s mědí, žlutý popruh jeřábu (= co je na tobě a tvůj nátěr).
+   Písmo: Archivo, široké jako jméno na lodi, úzké jako čárky ponoru na přídi. */
+:root{
+  --sky1:#b9d5e2;--sky2:#e9f3f5;--hills:#9dbdca;
+  --sea:#0e5966;--sea2:#0a424e;--abyss:#06262f;--on-sea:#f1f9f9;--on-sea2:#a9d3d6;
+  --plate:#f9fbf9;--inset:#e7efed;--ink:#0b2a34;--muted:#46616b;--line:#cfdcda;
+  --hull:#a13c27;--side:#ffffff;--side2:#dbe6e9;--navy:#0e3442;
+  --sling:#f6b92f;--on-sling:#241800;--link:#0a6672;--rope:#efe3c2;--rope2:#bfae80;
+  --prace:#2b84b0;--barva:#a13c27;
+  --f:Archivo,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --sky1:#0a1922;--sky2:#17323d;--hills:#0f2630;
+  --sea:#083b46;--sea2:#062b34;--abyss:#03171d;--on-sea:#e8f3f3;--on-sea2:#8fbcc0;
+  --plate:#102730;--inset:#17343f;--ink:#e8f1f2;--muted:#a0b7be;--line:#2a4954;
+  --hull:#8f3622;--side:#c7d5d9;--side2:#93a9b0;--navy:#0b2a36;
+  --link:#6cc7d0;--rope:#cdbf97;--rope2:#8d7f58;
+  --prace:#3f9cca;--barva:#d0654b;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 16.5px/1.5 var(--f);color:var(--on-sea);background:linear-gradient(var(--sea),var(--sea2) 45%,var(--abyss));overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+b{font-weight:700}
+h1,h2,h3{line-height:1.12;text-wrap:balance}
+h2{font-size:27px;font-weight:800;font-stretch:112%;letter-spacing:-.01em}
+h3{font-size:22px;font-weight:800;font-stretch:108%;letter-spacing:-.005em}
+:focus-visible{outline:3px solid var(--sling);outline-offset:3px;border-radius:6px}
+
+/* ---------- loď ---------- */
+.hero{position:relative}
+.lod{display:block;width:100%;height:auto}
+.lod.pc{display:none}
+.jmeno{font-family:var(--f);font-weight:900;font-stretch:125%}
+.hero .txt{position:absolute;left:5vw;top:45.6vw}
+h1{font-size:8.1vw;font-weight:800;font-stretch:106%;letter-spacing:-.015em;line-height:1.1;color:#fff}
+.hero .pod{padding:14px 5vw 0;font-size:15.5px;line-height:1.45;color:var(--on-sea2)}
+.hero .pod b{color:var(--on-sea);font-weight:600}
+.rasa path{transform-box:fill-box;transform-origin:50% 0;animation:kyv 4.5s ease-in-out infinite alternate}
+.rasa path:nth-child(2n){animation-delay:-2.1s}
+@keyframes kyv{from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
+
+/* ---------- lišta ---------- */
+nav{position:sticky;top:0;z-index:9;background:var(--sea2);margin-top:18px;border-block:1px solid rgba(255,255,255,.14)}
+nav div{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:4px;padding:0 12px}
+nav a{color:var(--on-sea);text-decoration:none;font-weight:600;font-size:15px;font-stretch:88%;padding:14px 5px;white-space:nowrap}
+@media (max-width:374px){nav a{font-size:14px;font-stretch:82%}}
+nav a.on{box-shadow:inset 0 -3px 0 var(--sling)}
+
+/* ---------- desky na lanech ---------- */
+main{max-width:1080px;margin:0 auto;padding:0 14px}
+section{scroll-margin-top:62px}
+.deska{position:relative;background:var(--plate);color:var(--ink);border-radius:16px;padding:32px 18px 22px;margin-top:30px}
+.deska::before,.deska::after{content:"";position:absolute;top:-30px;height:50px;width:12px;pointer-events:none;
+  background:radial-gradient(circle at 6px 44px,var(--sea2) 4.5px,transparent 5.2px),repeating-linear-gradient(155deg,var(--rope) 0 4px,var(--rope2) 4px 5.5px) 4px 0/4px 43px no-repeat}
+.deska::before{left:16px}.deska::after{right:16px}
+.hlava+.lead{margin-top:12px}
+.lead{font-size:18.5px;line-height:1.38;font-weight:600}
+.chip{display:inline-block;background:var(--sling);color:var(--on-sling);font-weight:700;font-size:14px;font-stretch:90%;line-height:1;padding:6px 10px 5px;border-radius:20px;white-space:nowrap}
+.hlava{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.namori{padding-top:44px}
+.namori>p{color:var(--on-sea2);margin-top:6px;max-width:60ch}
+.namori>p.lead{color:var(--on-sea);margin-top:10px}
+
+/* ---------- otázky ---------- */
+.ask{list-style:none;margin-top:18px}
+.ask>li{border-top:1px solid var(--line);padding:14px 0}
+.ask label{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;cursor:pointer}
+.ask input{position:absolute;opacity:0;width:1px;height:1px}
+.ask .c{width:40px;height:40px;border-radius:9px;background:var(--sling);color:var(--on-sling);display:grid;place-items:center;font-size:25px;font-weight:800;font-stretch:75%;line-height:1}
+.ask b{display:block;font-size:18px;line-height:1.3}
+.ask small{display:block;font-size:15.5px;line-height:1.45;color:var(--muted);margin-top:3px}
+.ask input:checked+.c{background:var(--inset);color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M11 21l6 6 12-14' fill='none' stroke='%231f8a62' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ask input:checked~span:last-child{opacity:.5}
+.ask input:focus-visible+.c{outline:3px solid var(--link);outline-offset:2px}
+.ask .k{margin:6px 0 0 52px;font-size:15.5px}
+.vrstvy{display:block;width:100%;max-width:400px;height:auto;margin:12px 0 2px}
+.vrstvy text{font:600 13px var(--f);fill:var(--ink)}
+.stav{font-size:14.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.po{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:13px 14px;border-radius:11px;background:var(--ink);color:var(--plate);font-weight:700;font-size:16.5px;line-height:1.2;text-decoration:none}
+.po svg,.odp svg,.vzkaz svg{width:21px;height:21px;flex:none}
+.zamek{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:var(--inset);border-radius:12px;padding:14px;margin-top:16px;line-height:1.42}
+.zamek svg{width:34px;height:34px}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg);opacity:.6}
+details[open]>summary::after{transform:translateY(3px) rotate(225deg)}
+.zprava{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.zprava p{white-space:pre-line;font-size:15.5px}
+button.velke{font:700 16.5px var(--f);width:100%;border:0;border-radius:11px;padding:14px;margin:14px 0;background:var(--ink);color:var(--plate);cursor:pointer}
+
+/* ---------- kalkulačky ---------- */
+.dve{display:grid;gap:0}
+.kalk{padding:0 0 20px;overflow:visible}
+.kalk>.t{padding:18px 18px 0}
+.scena{display:block;width:100%;height:auto;border-radius:16px 16px 0 0}
+.kalk .o{color:var(--muted);font-size:15.5px;margin-top:5px}
+.jezdec{margin-top:15px}
+.jezdec label{display:flex;justify-content:space-between;gap:12px;font-size:16px;align-items:baseline}
+.jezdec output{font-weight:800;font-size:20px;font-stretch:88%;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;background:transparent;cursor:pointer;--v:50%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--sling) var(--v),var(--line) var(--v))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--sling) var(--v),var(--line) var(--v))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--sling);border:3px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;background:var(--sling);border:3px solid var(--ink)}
+.vysl{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:center;background:var(--inset);border-radius:12px;padding:14px;margin-top:14px}
+.vysl svg{width:88px;height:auto}
+.vysl svg text{font:600 11px var(--f);fill:var(--muted)}
+.velka{display:block;font-size:31px;font-weight:800;font-stretch:88%;line-height:1.1}
+.vysl p{font-size:15.5px;line-height:1.42;margin-top:5px}
+.jak{margin-top:16px;font-size:15px}
+.jak summary{font-size:15.5px;font-weight:600;color:var(--link);padding:12px 0}
+.jak ul{padding-left:18px;color:var(--muted);line-height:1.45}
+.jak li+li{margin-top:6px}
+.jak table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:14.5px;line-height:1.3}
+.jak th,.jak td{text-align:right;padding:6px 0 6px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.jak th:first-child,.jak td:first-child{text-align:left;padding-left:0}
+.jak th{font-weight:600;color:var(--muted)}
+
+.kalk{container-type:inline-size}
+.pristav{--hl:70px;position:relative;border-radius:16px 16px 0 0;background:linear-gradient(var(--sky1),var(--sky2) calc(100% - var(--hl)),#2a8791 calc(100% - var(--hl)),var(--sea));display:grid;grid-template-columns:9.53fr 10.77fr 12.87fr 14.6fr;gap:8px;padding:12px 14px 0}
+@supports (width:1cqw){.pristav{--hl:calc(37px + 7.93cqw)}}
+.pristav button{font:inherit;color:#fff;background:none;border:0;padding:0;cursor:pointer;display:block}
+.pristav svg{display:block;width:100%;height:auto;opacity:.5;transition:opacity .2s}
+.pristav span{display:block;text-align:center;font-weight:700;font-size:15px;font-stretch:85%;line-height:1;padding:7px 0 6px;margin:3px 0 10px;border-radius:20px;white-space:nowrap}
+.pristav [aria-pressed=true] svg{opacity:1}
+.pristav [aria-pressed=true] span{background:var(--sling);color:var(--on-sling)}
+.pas{margin-top:14px}
+.pas .n{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;line-height:1.3;align-items:baseline}
+.pas .n b{white-space:nowrap;font-stretch:90%;font-size:17px}
+.pas .b{display:flex;gap:2px;height:18px;margin-top:4px}
+.pas i{display:block;height:100%;min-width:2px;transition:width .25s}
+.pas i:first-child{background:var(--prace)}
+.pas i:last-child{background:var(--barva);border-radius:0 4px 4px 0}
+.pas.ty{background:var(--inset);border-radius:10px;margin-inline:-10px;padding:9px 10px 11px}
+.klic{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;color:var(--muted);margin-top:14px}
+.klic span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--prace)}
+.klic span+span::before{background:var(--barva)}
+.veta{font-size:17.5px;line-height:1.4;font-weight:600;margin-top:16px}
+.fajfka{display:flex;gap:11px;align-items:flex-start;margin-top:12px;font-size:15.5px;line-height:1.35;cursor:pointer}
+.fajfka input{width:22px;height:22px;flex:none;accent-color:var(--hull);margin-top:0}
+.tip{position:absolute;z-index:4;background:var(--ink);color:var(--plate);font-size:14px;font-weight:600;line-height:1.2;padding:7px 10px;border-radius:8px;pointer-events:none;white-space:nowrap;transform:translate(-50%,-100%)}
+
+/* ---------- lano s termíny ---------- */
+.lano{list-style:none;margin-top:18px}
+.lano li{display:grid;grid-template-columns:92px 22px minmax(0,1fr);gap:0 10px;position:relative;padding-bottom:22px}
+.lano li::before{content:"";position:absolute;left:111px;top:0;bottom:0;width:4px;background:repeating-linear-gradient(155deg,var(--rope) 0 4px,var(--rope2) 4px 5.5px)}
+.lano li:first-child::before{top:10px}
+.lano li:last-child::before{bottom:auto;height:26px}
+.lano .d{text-align:right;font-weight:800;font-size:22.5px;font-stretch:70%;line-height:1.1;color:var(--on-sea);padding-top:1px}
+.lano .d small{display:block;font-size:14px;font-weight:600;font-stretch:88%;color:var(--on-sea2);margin-top:3px;line-height:1.2}
+.lano .u{position:relative;width:22px;height:22px;border-radius:5px;background:var(--sea2);border:3px solid var(--on-sea2);margin-top:2px}
+.lano .krok .u{background:var(--sling);border-color:var(--sling)}
+.lano .u::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--on-sea2)}
+.lano .krok .u::after{background:var(--sea2)}
+.lano b{font-size:18px;line-height:1.28;display:block}
+.lano p{font-size:15.5px;line-height:1.45;color:var(--on-sea2);margin-top:2px}
+.lano a,.moresrc a{color:var(--on-sea)}
+.lano .bylo{opacity:.5}
+.znak{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14.5px;color:var(--on-sea2);margin-top:14px}
+.znak span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:8px;vertical-align:-1px;border:3px solid var(--on-sea2)}
+.znak .krok::before{background:var(--sling);border-color:var(--sling)}
+.moresrc{border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:0 14px;margin-top:4px}
+.moresrc ul{list-style:none;padding-bottom:14px}
+.moresrc li+li{margin-top:12px}
+.moresrc li,.moresrc p{font-size:15.5px;line-height:1.45;color:var(--on-sea2)}
+.moresrc b{color:var(--on-sea)}
+
+/* ---------- co jsme zjistili ---------- */
+.zjist{margin-top:14px}
+.zjist summary{display:grid;grid-template-columns:46px minmax(0,1fr) 14px;gap:14px;font-size:17.5px;padding:12px 0}
+.zjist summary svg{width:46px;height:46px}
+.zjist details>div{padding:0 0 16px 60px;font-size:16px;line-height:1.48}
+.zjist .src{display:block;font-size:14.5px;margin-top:7px}
+
+/* ---------- otázky na Báru, vzkaz ---------- */
+.ode{background:var(--sling);color:var(--on-sling)}
+.ode .lead{margin-top:10px;max-width:46ch}
+.ode ol{list-style:none;margin-top:16px}
+.ode li{display:grid;gap:10px;padding:15px 0;border-top:1px solid rgba(36,24,0,.28)}
+.ode li b{font-size:19px;line-height:1.28;display:block}
+.ode li p{font-size:16px;line-height:1.42;margin-top:3px}
+.odp{display:inline-flex;align-items:center;gap:8px;justify-self:start;background:var(--on-sling);color:#fff;font-weight:700;font-size:16px;line-height:1;text-decoration:none;padding:12px 16px;border-radius:24px}
+.vzkaz{position:fixed;z-index:8;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;background:var(--sling);color:var(--on-sling);font-weight:700;font-size:15px;line-height:1;text-decoration:none;padding:13px 15px 13px 13px;border-radius:26px;box-shadow:0 3px 14px rgba(0,0,0,.35);transition:transform .2s,opacity .2s}
+.vzkaz.pryc{transform:translateY(90px);opacity:0;pointer-events:none}
+
+/* ---------- nahrávání ---------- */
+[hidden]{display:none!important}
+dialog{border:0;background:var(--plate);color:var(--ink);width:100%;max-width:100%;margin:auto 0 0;padding:26px 20px calc(18px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;text-align:center}
+dialog::backdrop{background:rgba(3,23,29,.72)}
+dialog h3{padding:0 36px}
+dialog .o{color:var(--muted);font-size:15.5px;line-height:1.42;margin-top:7px}
+.zav{position:absolute;right:8px;top:12px;width:44px;height:44px;border:0;background:none;color:var(--muted);font:400 32px/1 var(--f);cursor:pointer}
+.nah{display:grid;justify-items:center;gap:11px;margin:20px auto 0;padding:0;border:0;background:none;color:var(--ink);font:700 17px/1.2 var(--f);cursor:pointer}
+.nah i{display:grid;place-items:center;width:86px;height:86px;border-radius:50%;background:var(--hull);color:#fff}
+.nah svg{width:42px;height:42px}
+dialog[data-s=bezi] .nah svg{display:none}
+dialog[data-s=bezi] .nah i{animation:puls 1.5s ease-out infinite}
+dialog[data-s=bezi] .nah i::after{content:"";width:30px;height:30px;border-radius:6px;background:#fff}
+@keyframes puls{from{box-shadow:0 0 0 0 rgba(161,60,39,.55)}to{box-shadow:0 0 0 20px rgba(161,60,39,0)}}
+dialog audio{display:block;width:100%;margin:18px 0 0}
+dialog .velke{margin:12px 0 0}
+.psat{display:inline-block;margin-top:8px;padding:10px;border:0;background:none;color:var(--link);font:600 16px/1.3 var(--f);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (min-width:680px){dialog{width:440px;margin:auto;border-radius:20px;padding:30px 28px 22px}}
+
+footer{max-width:1080px;margin:0 auto;padding:30px 14px 92px;color:var(--on-sea2);font-size:14.5px;line-height:1.5}
+footer a.pdf{display:block;text-align:center;font-weight:700;font-size:16.5px;color:var(--on-sea);border:2px solid var(--on-sea2);border-radius:12px;padding:13px;text-decoration:none;margin-bottom:16px}
+footer p+p{margin-top:6px}
+
+@media (min-width:680px){
+  body{font-size:17px}
+  .lod.tel{display:none}.lod.pc{display:block}
+  main,footer{padding-inline:32px}
+  nav div{justify-content:flex-start;gap:26px;padding-inline:26px}
+  .hero .txt{left:max(32px,calc(50vw - 508px));top:17.9vw}
+  h1{font-size:4.05vw}
+  .hero .pod{max-width:1080px;margin:0 auto;padding:4px 32px 0}
+  h2{font-size:34px}
+  .deska{padding:38px 34px 30px}
+  .kalk{padding:0 0 26px}.kalk>.t{padding:22px 28px 0}
+  .lano li{grid-template-columns:150px 22px minmax(0,1fr);gap:0 18px}
+  .lano li::before{left:177px}
+  .lano .d{font-size:28px}
+  .ode li{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px}
+}
+@media (min-width:940px){
+  .chem{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 44px}.chem .stav{margin-top:18px}
+  .dve{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}
+  .zjist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;align-items:start}
+  .dvaplus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rasa path{animation:none}.pas i,.pristav svg{transition:none}dialog[data-s=bezi] .nah i{animation:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="nebe" x2="0" y2="1"><stop style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+    <linearGradient id="bok" x2="0" y2="1"><stop offset=".25" style="stop-color:var(--side)"/><stop offset="1" style="stop-color:var(--side2)"/></linearGradient>
+    <linearGradient id="stin" x2="0" y2="1"><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+    <symbol id="mik" viewBox="0 0 24 24"><rect x="8.500" y="2" width="7" height="12.500" rx="3.500" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8.500 22h7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+    <symbol id="sv" viewBox="-10 -10 20 20" overflow="visible"><path d="M-9 1C-10-5-5-9 0-9S9-6 9 0 5 9 0 9-8 7-9 1Z" fill="#eee8d9"/><path d="M0-9V-4M8-4 4-2M7 6 3 3M-1 9-1 4M-8 5-4 2M-7-6-3-3" stroke="#b9ae95" stroke-width="1.3"/><path d="M-3.4.2 0-4 3.4.2 0 4.2Z" fill="#584f41"/></symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <svg class="lod tel" viewBox="0 0 400 334" aria-hidden="true">
+    <rect width="400" height="168" fill="url(#nebe)"/>
+    <path d="M330 168V122c14-12 24-4 36-14 12-9 20-3 34-13v73Z" fill="var(--hills)"/>
+    <path d="M354 50 178-70" stroke="var(--side2)" stroke-width="10"/><path d="M353 49 177-71" stroke="var(--side)" stroke-width="7"/>
+    <g fill="none" stroke="#7c98a3" stroke-width="2"><path d="M0 40C120 38 240 34 322 26M0 56c110-2 210-5 300-13"/><path d="M46 70V39M128 68V37M208 64V34M282 59V29"/><path d="M318 56C320 32 334 20 352 21c10 1 14 8 10 20l-3 10M340 53l2-31" stroke-width="2.6"/></g>
+    <path d="M0 71C130 68 262 64 366 50 362 90 355 130 346 168H0Z" fill="url(#bok)"/>
+    <path d="M0 71C130 68 262 64 366 50l-1 7C262 71 130 75 0 78Z" fill="var(--side2)"/>
+    <path d="M0 147H350.600L347.800 160H0Z" fill="var(--navy)"/>
+    <text class="jmeno" x="58" y="129" font-size="60" textLength="258" lengthAdjust="spacingAndGlyphs" fill="var(--navy)">BARAS</text>
+    <path id="dnoT" d="M0 168H346C342 216 304 264 226 294 158 318 76 328 0 330Z" fill="var(--hull)"/>
+    <path d="M0 168H346C342 216 304 264 226 294 158 318 76 328 0 330Z" fill="url(#stin)"/>
+    <g class="rasa" fill="none" stroke="#6f9c4a" stroke-width="3.2" stroke-linecap="round"><path d="M332 169c-3 9 3 15-1 25"/><path d="M322 169c3 11-4 17 0 29"/><path d="M313 169c-2 7 3 12 0 19"/><path d="M340 169c2 5-2 9 0 14"/></g>
+    <g><use href="#sv" x="299" y="200" width="24" height="24"/><use href="#sv" x="284" y="211" width="14" height="14"/><use href="#sv" x="289" y="227" width="20" height="20"/><use href="#sv" x="311" y="224" width="12" height="12"/><use href="#sv" x="276" y="242" width="14" height="14"/><use href="#sv" x="263" y="258" width="11" height="11"/></g>
+    <path d="M0 168q12-4 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.4"/>
+    <path d="M352 178q10-3 20 0t28 0M362 188q8-3 16 0t22 0" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+  </svg>
+
+  <svg class="lod pc" viewBox="0 0 1280 440" aria-hidden="true">
+    <rect width="1280" height="206" fill="url(#nebe)"/>
+    <path d="M780 206v-60c40-24 70-8 110-32 38-22 64-4 104-26 44-22 78 6 122-14 50-22 94 2 164-22v154Z" fill="var(--hills)"/>
+    <path d="M880 48 610-140" stroke="var(--side2)" stroke-width="15"/><path d="M878 47 608-141" stroke="var(--side)" stroke-width="11"/>
+    <g fill="none" stroke="#7c98a3" stroke-width="3"><path d="M0 40C300 38 600 30 810 16M0 62c280-2 540-8 760-22"/><path d="M90 86V40M230 84V38M370 80V35M510 76V31M640 70V25M750 62V19"/><path d="M800 60c4-34 28-52 56-50 16 2 22 12 16 30l-6 14M846 54l4-44" stroke-width="4"/></g>
+    <path d="M0 87C310 82 640 72 906 48 898 102 886 154 868 206H0Z" fill="url(#bok)"/>
+    <path d="M0 87C310 82 640 72 906 48l-2 11C640 83 310 93 0 98Z" fill="var(--side2)"/>
+    <path d="M0 178H876L870 195H0Z" fill="var(--navy)"/>
+    <text class="jmeno" x="402" y="157" font-size="86" textLength="400" lengthAdjust="spacingAndGlyphs" fill="var(--navy)">BARAS</text>
+    <path d="M0 206H868C856 268 776 334 606 374 430 410 200 424 0 426Z" fill="var(--hull)"/>
+    <path d="M0 206H868C856 268 776 334 606 374 430 410 200 424 0 426Z" fill="url(#stin)"/>
+    <g class="rasa" fill="none" stroke="#6f9c4a" stroke-width="5" stroke-linecap="round"><path d="M838 208c-5 14 5 24-2 40"/><path d="M822 208c5 18-6 28 0 46"/><path d="M806 208c-4 12 5 20 0 32"/><path d="M852 208c3 8-3 14 0 22"/><path d="M790 208c4 10-3 16 0 25"/></g>
+    <g><use href="#sv" x="752" y="226" width="30" height="30"/><use href="#sv" x="774" y="250" width="40" height="40"/><use href="#sv" x="738" y="256" width="24" height="24"/><use href="#sv" x="748" y="288" width="34" height="34"/><use href="#sv" x="720" y="282" width="20" height="20"/><use href="#sv" x="790" y="292" width="18" height="18"/><use href="#sv" x="716" y="306" width="26" height="26"/><use href="#sv" x="694" y="294" width="16" height="16"/></g>
+    <g id="moloPC">
+      <g fill="none" stroke="var(--rope)" stroke-width="3"><path d="M1032 200V414M1102 200V414M1172 200V414M1242 200V414"/></g>
+      <g stroke="rgba(0,0,0,.25)"><g fill="#cfc6b4"><rect x="1014" y="252" width="36" height="36" rx="4"/><rect x="1014" y="294" width="36" height="36" rx="4"/><rect x="1014" y="336" width="36" height="36" rx="4"/><rect x="1014" y="378" width="36" height="36" rx="4"/></g>
+      <g fill="#b6472f"><rect x="1084" y="252" width="36" height="36" rx="4"/><rect x="1084" y="294" width="36" height="36" rx="4"/><rect x="1084" y="336" width="36" height="36" rx="4"/><rect x="1084" y="378" width="36" height="36" rx="4"/></g>
+      <g fill="#dcebee"><rect x="1154" y="252" width="36" height="36" rx="4"/><rect x="1154" y="294" width="36" height="36" rx="4"/><rect x="1154" y="336" width="36" height="36" rx="4"/><rect x="1154" y="378" width="36" height="36" rx="4"/></g>
+      <g fill="var(--sling)"><rect x="1224" y="252" width="36" height="36" rx="4"/><rect x="1224" y="294" width="36" height="36" rx="4"/><rect x="1224" y="336" width="36" height="36" rx="4"/><rect x="1224" y="378" width="36" height="36" rx="4"/></g></g>
+      <rect x="1004" y="198" width="60" height="22" rx="7" fill="#26333a"/><rect x="1108" y="198" width="60" height="22" rx="7" fill="#26333a"/><rect x="1212" y="198" width="60" height="22" rx="7" fill="#26333a"/>
+      <rect x="990" y="184" width="290" height="14" fill="#a98757"/><path d="M990 191h290" stroke="#7d6139" stroke-width="1.500"/>
+    </g>
+    <path d="M0 206q16-5 32 0t32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+  </svg>
+
+  <div class="txt"><h1>Nejdřív chemik.<br>V létě destičky<br>do moře.</h1></div>
+  <p class="pod"><b>Nátěr proti obrůstání lodí, který nemá škodit moři.</b> Pracovní stránka pro Báru, stav k 22. 12. 2026. Nové věci přidáváme sem, odkaz zůstává stejný.</p>
+</header>
+
+<nav aria-label="Části stránky"><div><a href="#chemik">Chemik</a><a href="#kalkulacky">Kalkulačky</a><a href="#kdy">Co kdy</a><a href="#zjisteno">Zjištění</a><a href="#odtebe">Na tebe</a></div></nav>
+
+<main>
+
+<section class="deska" id="chemik">
+  <div class="hlava"><h2>Otázky na chemika</h2><span class="chip" data-od="2026-12-23">23. prosince</span></div>
+  <p class="lead">Odejdi s jednou věcí: kdo namíchá první vzorek, za kolik a do kdy.</p>
+  <div class="chem">
+  <ol class="ask">
+    <li><label><input type="checkbox"><span class="c">1</span><span><b>Namícháte malý zkušební vzorek?</b><small>Na první destičky stačí do dvou deci (náš odhad). Když ne on, tak kdo? A kolik by stálo 8 litrů, tedy na celou 13m loď?</small></span></label><p class="k"><a href="#desticky">Spočítat, kolik přesně</a></p></li>
+    <li><label><input type="checkbox"><span class="c">2</span><span><b>Umíte nátěr bez účinné látky, jen kluzký?</b><small>Jen ten se nemusí schvalovat jako biocid. Dnešní silikon má čtyři vrstvy, je měkký a loď s ním na jeřábu klouže. Jde to líp, třeba rovnou na starý nátěr?</small>
+      <svg class="vrstvy" viewBox="0 0 340 98" role="img" aria-label="Dnešní silikon: základ, mezivrstva a dvě vrstvy silikonu na starém nátěru. Šlo by jen jednou nebo dvěma vrstvami?"><g stroke="var(--ink)" stroke-opacity=".35"><rect x=".5" y="55" width="150" height="13" fill="#a13c27"/><rect x=".5" y="43" width="150" height="12" fill="#c9a26f"/><rect x=".5" y="31" width="150" height="12" fill="#7fb0b8"/><rect x=".5" y="19" width="150" height="12" fill="#dff0f2"/><rect x=".5" y="7" width="150" height="12" fill="#dff0f2"/><rect x="189.500" y="55" width="150" height="13" fill="#a13c27"/><rect x="189.500" y="43" width="150" height="12" fill="#f6b92f"/><rect x="189.500" y="31" width="150" height="12" fill="#f6b92f" fill-opacity=".45" stroke-dasharray="4 3"/></g><text x="0" y="88">Dnešní silikon: 4 vrstvy</text><text x="189" y="88">Šlo by jednou, dvěma?</text></svg></span></label></li>
+    <li><label><input type="checkbox"><span class="c">3</span><span><b>Co by v nátěru dělala ta přírodní látka?</b><small>Navázat, nebo vmíchat? Vydrží v mořské vodě? Jakmile má působit na bakterie, je to biocid, i když nic nezabíjí.</small></span></label></li>
+    <li><label><input type="checkbox"><span class="c">4</span><span><b>Který základ nemá zablokovaný cizí patent?</b><small>Silikon, akrylát, polyuretan, hydrogel, kalafuna.</small></span></label></li>
+    <li><label><input type="checkbox"><span class="c">5</span><span><b>Dělal jste už s látkou, která se musela schvalovat jako biocid?</b></span></label></li>
+    <li><label><input type="checkbox"><span class="c">6</span><span><b>Komu bude patřit, co spolu vymyslíme?</b><small>Vynález z pracovního úkolu patří ze zákona zaměstnavateli, pokud smlouva neříká jinak. Zeptej se i u sebe ve škole.</small></span></label></li>
+  </ol>
+  <div>
+    <p class="stav"><b id="hotovo">0 z 6</b> odškrtnuto. Pamatuje si to jen tvůj telefon.</p>
+    <a class="po" data-ot="Jak dopadla schůzka?" data-po="Kdo vzorek namíchá, za kolik a do kdy. A co tě překvapilo." data-wa="Schůzka s chemikem&#10;Kdo vzorek namíchá: &#10;Za kolik: &#10;Do kdy: " href="https://wa.me/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mik"/></svg>Po schůzce: dej vědět Frantovi</a>
+    <div class="zamek"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M10 15v-4a7 7 0 0 1 14 0v4" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="6" y="14" width="22" height="16" rx="3" fill="var(--sling)" stroke="var(--ink)" stroke-width="2"/><circle cx="17" cy="21" r="2.300" fill="#241800"/><path d="M17 22v4" stroke="#241800" stroke-width="2.200"/></svg><p><b>Složení mu řekni až po podpisu mlčenlivosti.</b> Co se dostane ven před přihláškou, už nejde patentovat.</p></div>
+    <details class="zprava">
+      <summary>Co mu napsat ještě dnes</summary>
+      <p id="zprava">Dobrý den, těším se na zítřejší schůzku. Předem posílám, co řeším: hledám někoho, kdo namíchá malý zkušební vzorek nátěru proti obrůstání lodí, nejdřív úplně bez účinné látky, jen s kluzkým povrchem.
+Zajímá mě, jestli to umíte vy nebo někdo, koho znáte, kolik by první vzorek stál a do kdy by mohl být.
+Podrobnosti ráda proberu osobně. Děkuji, Bára</p>
+      <button class="velke" type="button" id="kopiruj">Zkopírovat zprávu</button>
+    </details>
+  </div>
+  </div>
+</section>
+
+<section id="kalkulacky" class="namori">
+  <h2>Kalkulačky</h2>
+  <p>Posuň jezdce nebo ťukni na loď. Obrázek i čísla se hned přepočítají.</p>
+  <div class="dve">
+
+  <article class="deska kalk" id="desticky">
+    <svg class="scena" id="molo" viewBox="0 0 360 200" role="img" aria-label="Molo, ze kterého visí na lanech zkušební destičky"></svg>
+    <div class="t">
+      <h3>Kolik nátěru na destičky</h3>
+      <p class="o">Destičky 10 × 10 cm, natřené z obou stran.</p>
+      <div class="jezdec"><label for="kM">Marin <output id="oM">1</output></label><input type="range" id="kM" min="1" max="3" value="1"></div>
+      <div class="jezdec"><label for="kD">Destiček v každé <output id="oD">4</output></label><input type="range" id="kD" min="2" max="8" value="4"></div>
+      <div class="jezdec"><label for="kV">Vrstev <output id="oV">2</output></label><input type="range" id="kV" min="1" max="3" value="2"></div>
+      <div class="vysl"><svg id="odmerka" viewBox="0 0 88 104" aria-hidden="true"></svg><div><span class="velka" id="mlV">150 ml</span><p id="mlT">Tolik si řekni chemikovi. Na destičky samotné jde jen 18 ml, zbytek zůstane ve válečku a v misce.</p></div></div>
+      <details class="jak"><summary>Jak to počítáme</summary><ul>
+        <li>Z litru natřeš asi 9 m² jednou vrstvou. Tak to mají v listu dnešní nátěry <a href="https://www.international-yachtpaint.com/content/dam/akzonobel-coatings/yachtpaint/international-yachtpaint/nl/b-free-2/EU%20International%20B-Free%20data%20sheet%20DE.pdf" target="_blank" rel="noopener noreferrer">B-Free</a> a <a href="https://specialtycoatings.brand.akzonobel.com/m/10defbf7f9509c7c/original/Micron_350_eng_A4_20211008.pdf" target="_blank" rel="noopener noreferrer">Micron 350</a>, tvůj to může mít jinak.</li>
+        <li>Na každou vrstvu přidáváme 50 ml, které zůstanou ve válečku a v misce. To je náš odhad.</li>
+        <li>Výsledek zaokrouhlujeme nahoru na 50 ml.</li>
+      </ul></details>
+    </div>
+  </article>
+
+  <article class="deska kalk" id="cena">
+    <div class="pristav" id="lode" role="group" aria-label="Vyber délku lodi"></div>
+    <div class="t">
+      <h3>Kolik stojí nátěr lodi za rok</h3>
+      <p class="o" id="lodT">Plachetnice 12,9 m, pod vodou má asi 37 m². Na dvě vrstvy padne 8,3 l.</p>
+      <div class="jezdec"><label for="kC">Litr tvého nátěru stojí <output id="oC">75 €</output></label><input type="range" id="kC" min="20" max="200" step="5" value="75"></div>
+      <div class="jezdec"><label for="kR">Vydrží <output id="oR">2 roky</output></label><input type="range" id="kR" min="1" max="5" value="2"></div>
+      <label class="fajfka"><input type="checkbox" id="kJ"><span>Loď jde na jeřáb každý rok, i když se nenatírá. V Monaku musí.</span></label>
+      <div id="pasy">
+        <div class="pas ty"><div class="n"><span>Tvůj nátěr</span><b></b></div><div class="b"><i></i><i></i></div></div>
+        <div class="pas"><div class="n"><span>Silikon, vydrží 2 roky</span><b></b></div><div class="b"><i></i><i></i></div></div>
+        <div class="pas"><div class="n"><span>Měď, 3 vrstvy na 2 roky</span><b></b></div><div class="b"><i></i><i></i></div></div>
+        <div class="pas"><div class="n"><span>Měď, každý rok nová</span><b></b></div><div class="b"><i></i><i></i></div></div>
+      </div>
+      <p class="klic"><span>jeřáb, mytí a práce</span><span>barva</span></p>
+      <p class="veta" id="veta">Takhle je levnější než silikon. Vyrovnal by se mu až při ceně kolem 88 € za litr.</p>
+      <details class="jak"><summary>Jak to počítáme</summary>
+        <table id="tab"><thead><tr><th>€ za rok</th><th>jeřáb a práce</th><th>barva</th><th>celkem</th></tr></thead><tbody></tbody></table>
+        <ul>
+        <li>Jeřáb, mytí a práce jsou z <a href="https://www.marina-punat.hr/UserDocsImages/dokumenti/2026-01-01%20Cjenik%20Brodogradilista%20Punat%20HR.pdf?vel=202498" target="_blank" rel="noopener noreferrer">ceníku loděnice Punat</a> v Chorvatsku na rok 2026, s DPH. Stání na souši tam neúčtují, dokud na lodi pracují jejich lidé. Jinde to bude jiné.</li>
+        <li>Barva je z francouzského e-shopu, s DPH: měď <a href="https://www.h2r-equipements.com/antifouling-marin-pour-bateau/10143-international-micron-350-2-5-l.html" target="_blank" rel="noopener noreferrer">Micron 350</a> a silikon <a href="https://www.h2r-equipements.com/antifouling-marin-pour-bateau/31135-hempel-silic-one-2-5-l.html" target="_blank" rel="noopener noreferrer">Hempel Silic One</a> i se základem a mezivrstvou. Počítáme litry, ne celé plechovky. U silikonu přidáváme 10 %, protože výrobce uvádí jen teoretickou vydatnost.</li>
+        <li>Silikon počítáme na první čtyři roky i s převodem z mědi. Že vydrží dva roky, slibuje výrobce. U mola ve Středomoří to podle toho, co jsme našli, nikdo tak dlouho neměřil.</li>
+        <li>Tvůj nátěr počítáme jako měď: lehce přebrousit a dvě vrstvy na starý nátěr.</li>
+        <li>Plocha je pro plachetnici s úzkým kýlem: 0,5 × délka na čáře ponoru × (šířka + ponor). Rozměry má Beneteau Oceanis 30.1, 34.1, 40.1 a 46.1.</li>
+      </ul></details>
+    </div>
+  </article>
+
+  </div>
+</section>
+
+<section id="kdy" class="namori">
+  <h2>Co kdy</h2>
+  <p class="lead">Než dáš peníze do vlastního nátěru, začni měřit.</p>
+  <p>Soupeř není měď, ale silikon bez biocidu. Pověs v marině destičky s běžnými nátěry a svůj vzorek pak přidej vedle nich. Rozhodnutí je tvoje, my bychom šli takhle:</p>
+  <p class="znak"><span class="krok">krok</span><span>uzávěrka nebo akce</span></p>
+  <ol class="lano">
+    <li class="krok" data-od="2026-12-23"><div class="d">23. 12.<small></small></div><div class="u"></div><div><b>Schůzka s chemikem</b><p>Kdo vzorek namíchá, za kolik a do kdy.</p></div></li>
+    <li data-od="2027-01-20"><div class="d">20. 1.<small></small></div><div class="u"></div><div><b><a href="https://tacr.gov.cz/soutez/program-sigma/devatenacta-verejena-soutez-dilci-cil-2-zacinajici-vyzkumnici-vyzkumnice-a-vyrovnavani-prilezitosti-v-projektech-aplikovaneho-vyzkumu/" target="_blank" rel="noopener noreferrer">TA ČR SIGMA</a></b><p>Až 10 milionů Kč. Bez firmy jen přes školu nebo ústav, zeptej se jich, jestli něco chystají.</p></div></li>
+    <li data-od="2027-01-31"><div class="d">31. 1.<small></small></div><div class="u"></div><div><b><a href="https://portal.monaco-opc.com/apply" target="_blank" rel="noopener noreferrer">Monaco Ocean Protection Challenge</a></b><p>Soutěž pro studenty a čerstvé absolventy bez firmy. Strana textu, 7 slidů a krátké video.</p></div></li>
+    <li class="krok" data-do="2027-02-28"><div class="d">do března<small></small></div><div class="u"></div><div><b>Domluv místo u mola a vyber si cestu</b><p>Stačí jedna marina, souhlas písemně. Nátěr bez účinné látky nemusí schvalovat úřad pro biocidy, ale soupeří s tím, co už v obchodě je. Přírodní látka je výzkum na roky a nejspíš na něj budeš potřebovat školu nebo ústav.</p></div></li>
+    <li class="krok" data-od="2027-04-16"><div class="d">do 16. 4.<small></small></div><div class="u"></div><div><b>Ohlas úřadu vzorek s přírodní látkou</b><p>Musí to vědět 45 dní předem, na Maltě MCCAA. Běžných nátěrů se to netýká. Černá Hora má vlastní pravidla.</p></div></li>
+    <li data-od="2027-04-21" data-do="2027-04-23"><div class="d">21.–23. 4.<small></small></div><div class="u"></div><div><b><a href="https://adriafuturesummit.org/" target="_blank" rel="noopener noreferrer">Adria Future Summit</a></b><p>V marině Porto Montenegro v Tivatu.</p></div></li>
+    <li data-od="2027-04-27" data-do="2027-04-29"><div class="d">27.–29. 4.<small></small></div><div class="u"></div><div><b><a href="https://www.european-coatings-show.com/visit/" target="_blank" rel="noopener noreferrer">European Coatings Show</a></b><p>V Norimberku. Výrobci barev a pojiv, kdyby chemik nevyšel.</p></div></li>
+    <li class="krok" data-od="2027-06-01"><div class="d">kolem 1. 6.<small></small></div><div class="u"></div><div><b>Destičky do vody</b><p>10 × 10 cm, metr pod hladinu: jen základ, měď, silikon, od každého čtyři.</p></div></li>
+    <li class="krok" data-do="2027-12-31"><div class="d">do prosince<small></small></div><div class="u"></div><div><b>Každý měsíc je vyfoť</b><p>Stejně to dělala první studie níž, takže výsledky porovnáš.</p></div></li>
+  </ol>
+  <details class="moresrc">
+    <summary>Kde se dá v moři zkoušet zdarma</summary>
+    <ul>
+      <li><b>U mola jen domluvou s marinou.</b> Program, který by takové místo dával, jsme nenašli.</li>
+      <li><b><a href="https://www.aquaserv-ri.eu/transnational-access-call" target="_blank" rel="noopener noreferrer">AQUASERV</a> zaplatí i cestu a ubytování.</b> Výzkumné stanice, třeba Villefranche mezi Nice a Monakem. Projekt musí být kratší než tři měsíce a potřebuješ smlouvu se školou nebo firmou.</li>
+      <li><b><a href="https://www.bluepartnership.eu/funding-opportunity/sustainable-blue-economy-partnership-rolling-transnational-access-call-research" target="_blank" rel="noopener noreferrer">SBEP</a>, uzávěrka 22. února.</b> Musí žádat aspoň dvě organizace ze dvou zemí. Vést to může Malta nebo Černá Hora, Česko ne. Zdarma je jen přístup na stanici.</li>
+      <li><b><a href="https://emso.eu/physical-access" target="_blank" rel="noopener noreferrer">EMSO</a>, letos do 31. prosince.</b> Žádat může i jeden člověk, formulář ale počítá se školou nebo firmou. Další výzva má být v roce 2027.</li>
+      <li>Jestli stanice vezme destičky s nátěrem, se musíš zeptat předem.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="deska" id="zjisteno">
+  <h2>Co jsme zjistili</h2>
+  <div class="zjist">
+    <details><summary><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="9" width="19" height="28" rx="3" fill="#a13c27"/><rect x="25" y="9" width="19" height="28" rx="3" fill="#dcebee" stroke="#8fb0b8"/><use href="#sv" x="3" y="12" width="9" height="9"/><use href="#sv" x="10" y="20" width="10" height="10"/><use href="#sv" x="4" y="26" width="8" height="8"/><path d="m29 24 4 5 8-10" fill="none" stroke="#1f8a62" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Silikon bez biocidu porazil měď</span></summary>
+      <div>I když destičky jen visely ve vodě. Sedm měsíců na pěti místech, i ve Středomoří. Tvůj brief počítal s opakem.
+        <span class="src"><a href="https://doi.org/10.1016/j.marpolbul.2026.119303" target="_blank" rel="noopener noreferrer">Marine Pollution Bulletin, sv. 226 (2026)</a></span></div></details>
+    <details><summary><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M5 43V6h36v37" fill="none" stroke="#47626c" stroke-width="4"/><path d="M13 8v20M33 8v20" stroke="var(--sling)" stroke-width="3.500"/><path d="M9 22h30l-5 8H13Z" fill="#a13c27"/><path d="M9 22h30l1-5H10Z" fill="#dfe9eb" stroke="#8fb0b8" stroke-width=".8"/><path d="M18 36h11m-4-4 5 4-5 4" fill="none" stroke="var(--ink)" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Silikon má ale potíž na jeřábu</span></summary>
+      <div>Největší britský provozovatel marin od září lodě s ním nezvedá ani neskladuje, jedna se mu na souši posunula. Ve Středomoří jsme nic takového nenašli.
+        <span class="src"><a href="https://www.pbo.co.uk/news/manufacturers-respond-to-premier-marinas-lift-out-ban-on-silicone-antifouling-boats-109153" target="_blank" rel="noopener noreferrer">Practical Boat Owner, 16. 12. 2026</a></span></div></details>
+    <details><summary><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M10 14C12 3 34 3 36 14" fill="none" stroke="#47626c" stroke-width="2.500"/><rect x="7" y="13" width="32" height="28" rx="3" fill="#7fb0b8"/><rect x="5" y="11" width="36" height="6" rx="2" fill="#47626c"/><rect x="7" y="23" width="32" height="11" fill="#f9fbf9"/><path d="M14 17v9M20 17v5" stroke="#dcebee" stroke-width="4" stroke-linecap="round"/></svg><span>Přibyl další soupeř bez biocidu</span></summary>
+      <div>Micron ReGen. Představili ho v listopadu, maže se rovnou na starý nátěr a stojí 25 € na metr čtvereční. Do Středomoří zatím nemíří a nezávislý test jsme nenašli.
+        <span class="src"><a href="https://www.yacht.de/diy/reparatur/bewuchsschutz-giftfreie-antifouling-alternativen/" target="_blank" rel="noopener noreferrer">YACHT, 22. 12. 2026</a></span></div></details>
+    <details><summary><svg viewBox="0 0 46 46" aria-hidden="true"><path d="m23 11 10 6v12l-10 6-10-6V17Z" fill="none" stroke="#47626c" stroke-width="3"/><circle cx="23" cy="23" r="19" fill="none" stroke="#c2412b" stroke-width="4"/><path d="m10 10 26 26" stroke="#c2412b" stroke-width="4"/></svg><span>Selektope v EU končí</span></summary>
+      <div>Komise mu 19. 11. 2026 neprodloužila schválení, protože narušuje hormony. Nová účinná látka je nejdelší a nejdražší cesta.
+        <span class="src"><a href="http://data.europa.eu/eli/dec_impl/2026/2567/oj" target="_blank" rel="noopener noreferrer">Rozhodnutí (EU) 2026/2567</a></span></div></details>
+    <details><summary><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M5 8v28a4 4 0 0 0 4 4h28a4 4 0 0 0 4-4V8" fill="none" stroke="#47626c" stroke-width="3"/><path d="M6.500 17q4-3 8 0t8 0 8 0 9 0v18a3 3 0 0 1-3 3h-27a3 3 0 0 1-3-3Z" fill="#7fb0b8"/><path d="M23 4v16" stroke="var(--rope2)" stroke-width="2.500"/><rect x="16" y="20" width="14" height="14" rx="2" fill="var(--sling)"/></svg><span>Podobný princip jako tvůj už publikovali Francouzi</span></summary>
+      <div>Zkoušeli ho půl roku v nádržích s mořskou vodou, o zkoušce v moři abstrakt nemluví. Patentovat půjde nejspíš jen konkrétní látka a způsob navázání.
+        <span class="src"><a href="https://hal.science/hal-05841710v1" target="_blank" rel="noopener noreferrer">Progress in Organic Coatings, sv. 222 (2027), online už teď</a></span></div></details>
+    <details><summary><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M5 5v36h37" fill="none" stroke="#47626c" stroke-width="3" stroke-linecap="round"/><path d="M8 36h5l3-20 4 20h4l3-29 4 29h3l2-10 3 10h3" fill="none" stroke="#a13c27" stroke-width="2.800" stroke-linejoin="round"/></svg><span>Metoda z tvojí diplomky sedí i na lodní barvy</span></summary>
+      <div>Letos vyšla studie, která přes Py-GC/MS měří částice antifoulingu v mořském dně. Tohle umíš a Barasu se to bude hodit.
+        <span class="src"><a href="https://pubmed.ncbi.nlm.nih.gov/42143665/" target="_blank" rel="noopener noreferrer">Environmental Science &amp; Technology, sv. 60 (2026)</a></span></div></details>
+    <details><summary><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M4 19 8 7h30l4 12Z" fill="#a13c27"/><path d="M8 7h7.500L13 19H4ZM23 7h7.500l2 12H23Z" fill="#f9fbf9" fill-opacity=".85"/><path d="M8 20v20h30V20" fill="#dcebee" stroke="#47626c" stroke-width="2.500"/><rect x="14" y="26" width="9" height="14" fill="#47626c"/><rect x="27" y="26" width="8" height="7" fill="var(--sling)"/></svg><span>Prodávat hned cizí silikon výhodu nedá</span></summary>
+      <div>Hempel už má <a href="https://www.hempelyacht.com/hr-hr/where-to-buy" target="_blank" rel="noopener noreferrer">generálního zástupce v Černé Hoře</a> a u Cannes loděnici, která ho natírá. Zákaz mědi ani slevu za čistší nátěr jsme ve Středomoří nenašli. Francouzská Modrá vlajka ale přístavům <a href="https://pavillonbleu.org/app/uploads/2026/12/Referentiel_PORTS_2025-2027.pdf" target="_blank" rel="noopener noreferrer">doporučuje nabízet náhrady</a> a silikon mezi nimi jmenuje. Smysl by mohlo mít nezávisle měřit, co v kterém přístavu opravdu funguje. Kdo by za to platil, zatím nevíme.</div></details>
+  </div>
+</section>
+
+<section class="deska ode" id="odtebe">
+  <h2>Otázky na tebe</h2>
+  <p class="lead">Ťukni na Odpovědět a namluv to, nebo napiš. Frantovi to pošleš přes WhatsApp.</p>
+  <ol>
+    <li><div><b>Jak dopadl chemik?</b><p>Kdo vzorek namíchá, za kolik a do kdy.</p></div><a class="odp" data-ot="Jak dopadl chemik?" data-po="Kdo vzorek namíchá, za kolik a do kdy." data-wa="Baras, k otázce „Jak dopadl chemik?“: " href="https://wa.me/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mik"/></svg>Odpovědět</a></li>
+    <li><div><b>Ukázala nebo popsala jsi už někde tu svou látku?</b><p>V práci do školy, v článku, na sítích nebo v soutěži. Co je venku, už nejde patentovat.</p></div><a class="odp" data-ot="Ukázala nebo popsala jsi už někde tu svou látku?" data-po="V práci do školy, v článku, na sítích nebo v soutěži. Co je venku, už nejde patentovat." data-wa="Baras, k otázce „Ukázala nebo popsala jsi už někde tu svou látku?“: " href="https://wa.me/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mik"/></svg>Odpovědět</a></li>
+    <li><div><b>Co tě láká víc?</b><p>Nátěr bez účinné látky, který jde zkoušet už v létě, nebo výzkum tvojí látky, který je na roky.</p></div><a class="odp" data-ot="Co tě láká víc?" data-po="Nátěr bez účinné látky, který jde zkoušet už v létě, nebo výzkum tvojí látky, který je na roky." data-wa="Baras, k otázce „Co tě láká víc?“: " href="https://wa.me/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mik"/></svg>Odpovědět</a></li>
+    <li><div><b>Znáš někoho v marině nebo loděnici?</b><p>Dovolil by ti tam pověsit destičky? A zaplatil by za srovnání, který nátěr u něj vydrží?</p></div><a class="odp" data-ot="Znáš někoho v marině nebo loděnici?" data-po="Dovolil by ti tam pověsit destičky? A zaplatil by za srovnání, který nátěr u něj vydrží?" data-wa="Baras, k otázce „Znáš někoho v marině nebo loděnici?“: " href="https://wa.me/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mik"/></svg>Odpovědět</a></li>
+    <li><div><b>Kolik času na Baras máš?</b><p>Hodin týdně a od kdy.</p></div><a class="odp" data-ot="Kolik času na Baras máš?" data-po="Hodin týdně a od kdy." data-wa="Baras, k otázce „Kolik času na Baras máš?“: " href="https://wa.me/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mik"/></svg>Odpovědět</a></li>
+  </ol>
+</section>
+
+</main>
+
+<a class="vzkaz" data-ot="Vzkaz Frantovi" data-po="Co nesedí, co chybí, co tě napadlo." data-wa="Baras: " href="https://wa.me/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mik"/></svg>Vzkaz Frantovi</a>
+
+<footer>
+  <a class="pdf" href="baras_analyza.pdf" target="_blank" rel="noopener noreferrer">Podrobnosti a zdroje v PDF</a>
+  <p>Není to právní rada, pravidla pro biocidy si nech potvrdit od úřadu. Stránku otevře každý, kdo má odkaz, proto tu není název tvojí látky, tvoje příjmení ani kontakty.</p>
+  <p>František Dron s.r.o.</p>
+</footer>
+
+<dialog id="vzk" aria-labelledby="vzkN">
+  <button type="button" class="zav" id="vzkX" aria-label="Zavřít">×</button>
+  <h3 id="vzkN">Vzkaz Frantovi</h3>
+  <p class="o" id="vzkP"></p>
+  <button type="button" class="nah" id="vzkR"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mik"/></svg></i><b>Namluvit</b></button>
+  <p class="o" id="vzkS" role="status"></p>
+  <div id="vzkH" hidden><audio id="vzkA" controls></audio><button type="button" class="velke" id="vzkO">Poslat</button><button type="button" class="psat" id="vzkZ">Namluvit znovu</button></div>
+  <a class="psat" id="vzkT" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Radši to napíšu</a>
+</dialog>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},NB='\u00a0';
+function cz(x){return Math.round(x+1e-6).toLocaleString('cs-CZ').replace(/\s/g,NB)}
+function des(x){return cz(Math.round(x/10+1e-6)*10)+NB+'€'}
+function carka(x){return String(x).replace('.',',')}
+function let_(n){return n+NB+(n===1?'rok':n<5?'roky':'let')}
+function vypln(i){i.style.setProperty('--v',(i.value-i.min)/(i.max-i.min)*100+'%')}
+
+/* ---------- termíny: kolik zbývá ---------- */
+function dni(d){var p=d.split('-'),n=new Date();return Math.round((new Date(p[0],p[1]-1,p[2])-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)}
+function za(n){return n===0?'dnes':n===1?'zítra':'za'+NB+n+NB+(n<5?'dny':'dní')}
+[].forEach.call(document.querySelectorAll('.lano li'),function(l){
+  var od=l.dataset.od?dni(l.dataset.od):null,ko=l.dataset.do?dni(l.dataset.do):od,s=l.querySelector('small');
+  if(ko<0){s.textContent='už bylo';l.classList.add('bylo')}
+  else if(od!==null)s.textContent=od<0?'právě teď':za(od);
+});
+(function(){var c=document.querySelector('.chip[data-od]'),n=dni(c.dataset.od);if(n>=0&&n<2)c.textContent=za(n)+', 23.'+NB+'prosince';if(n!==1)document.querySelector('.zprava').hidden=true})();
+
+/* ---------- odškrtávání otázek ---------- */
+(function(){
+  var b=[].slice.call(document.querySelectorAll('.ask input')),k='baras-otazky';
+  function pis(){$('hotovo').textContent=b.filter(function(x){return x.checked}).length+' z '+b.length}
+  try{(JSON.parse(localStorage.getItem(k))||[]).forEach(function(i){if(b[i])b[i].checked=true})}catch(e){}
+  b.forEach(function(x){x.addEventListener('change',function(){pis();try{localStorage.setItem(k,JSON.stringify(b.map(function(y,i){return y.checked?i:-1}).filter(function(i){return i>=0})))}catch(e){}})});
+  pis();
+})();
+$('kopiruj').addEventListener('click',async function(){
+  var el=$('zprava'),b=this;
+  try{await navigator.clipboard.writeText(el.textContent)}
+  catch(e){
+    var r=document.createRange();r.selectNodeContents(el);
+    var s=getSelection();s.removeAllRanges();s.addRange(r);
+    if(!document.execCommand('copy')){b.textContent='Text je označený, zkopíruj ho';return}
+  }
+  b.textContent='Zkopírováno';
+  setTimeout(function(){b.textContent='Zkopírovat zprávu'},2500);
+});
+
+/* ---------- kalkulačka 1: destičky ---------- */
+var VYD=9;                       /* m² z litru jednou vrstvou, praktická vydatnost v listech B-Free a Micron 350 */
+function desticky(){
+  var m=+$('kM').value,d=+$('kD').value,v=+$('kV').value,cisty=m*d*0.02*v/VYD*1000,ml=Math.ceil((cisty+50*v)/50)*50;
+  $('oM').textContent=m;$('oD').textContent=d;$('oV').textContent=v;
+  $('mlV').textContent=ml+NB+'ml';
+  $('mlT').textContent='Tolik si řekni chemikovi. Na destičky samotné jde jen '+Math.round(cisty)+NB+'ml, zbytek zůstane ve válečku a v'+NB+'misce.';
+  /* molo */
+  var W=360,o='<defs><linearGradient id="voda1" x2="0" y2="1"><stop stop-color="#2a8791"/><stop offset="1" style="stop-color:var(--sea)"/></linearGradient></defs><rect width="360" height="52" fill="url(#nebe)"/><path d="M0 52V34c30-12 60-2 92-14 34-12 62 4 100-8 40-12 70 6 104-4 24-7 42-2 64-8v52Z" fill="var(--hills)"/><rect y="52" width="360" height="148" fill="url(#voda1)"/>';
+  var sl=Math.ceil(d/4),gw=(W-54)/m,s=24;
+  for(var g=0;g<m;g++){
+    var cx=50+gw*g+gw/2,sir=sl*38+30;
+    for(var c=0;c<sl;c++){
+      var x=cx+(c-(sl-1)/2)*38,n=Math.min(4,d-c*4);
+      o+='<path d="M'+x+' 46V'+(88+(n-1)*27+s)+'" stroke="var(--rope)" stroke-width="2.5"/>';
+      for(var r=0;r<n;r++){var y=86+r*27;o+='<rect x="'+(x-s/2)+'" y="'+y+'" width="'+s+'" height="'+s+'" rx="3" fill="#f6b92f" stroke="#7a5600" stroke-opacity=".5"/><circle cx="'+x+'" cy="'+(y+4.5)+'" r="1.8" fill="#0a424e"/>'}
+    }
+    o+='<rect x="'+(cx-sir/2+3)+'" y="45" width="24" height="15" rx="5" fill="#26333a"/><rect x="'+(cx+sir/2-27)+'" y="45" width="24" height="15" rx="5" fill="#26333a"/><rect x="'+(cx-sir/2)+'" y="37" width="'+sir+'" height="9" rx="1.5" fill="#a98757"/>';
+  }
+  o+='<path d="M0 52q9-3 18 0t18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>';
+  o+='<path d="M20 55V84M15 56h10M15 84h10" stroke="#fff" stroke-width="1.8"/><text x="28" y="74" fill="#fff" style="font:700 13px var(--f)">1 m</text>';
+  $('molo').innerHTML=o;
+  /* odměrka */
+  var max=ml>250?500:250,vy=78,h=Math.min(1,ml/max)*vy,q='<path d="M12 '+(92-h)+'H64V88a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5Z" fill="#f6b92f"/>';
+  for(var t=max/5;t<=max;t+=max/5){var ty=92-t/max*vy;q+='<path d="M52 '+ty+'h12" stroke="var(--ink)" stroke-width="1.6"/><text x="69" y="'+(ty+4)+'">'+t+'</text>'}
+  q+='<path d="M8 6h4M12 6V88a5 5 0 0 0 5 5H59a5 5 0 0 0 5-5V6" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+  $('odmerka').innerHTML=q;
+}
+
+/* ---------- kalkulačka 2: loď za rok ----------
+   zved/myti: ceník Punat 2026 podle délky lodi (€ s DPH). Stání na souši neúčtují, dokud pracují jejich lidé. */
+var LODE=[
+  {j:'9,5',loa:9.53,lwl:8.65,b:2.99,p:1.88,zved:175,myti:65},
+  {j:'10,8',loa:10.77,lwl:9.50,b:3.57,p:2.00,zved:220,myti:72},
+  {j:'12,9',loa:12.87,lwl:11.70,b:4.18,p:2.17,zved:364,myti:90},
+  {j:'14,6',loa:14.60,lwl:13.24,b:4.50,p:2.35,zved:524,myti:114}],vyb=2;
+var PRVNI=9,DALSI=6,EKO=3;                      /* Punat: přebroušení s první vrstvou, další vrstva €/m², ekotaxa €/m */
+var MED=157/2.5,SIL=188.05/2.5,MEZI=144.55/2.5,ZAKL=60.25/2.5;   /* € za litr, H2R */
+function ucet(l,cena,roky,kazdy){
+  var A=0.5*l.lwl*(l.b+l.p),jer=2*l.zved+l.myti+EKO*l.loa;
+  function prace(vrstev){return jer+A*(PRVNI+DALSI*(vrstev-1))}
+  function navic(n){return kazdy?jer*(n-1)/n:0}
+  var sP=(prace(4)+prace(1))/4,sB=A*1.1*((ZAKL/15+MEZI/10+2*SIL/10)+SIL/10)/4;
+  var o={A:A,litru:A*2/VYD,
+    ja:[prace(2)/roky+navic(roky),A*2/VYD*cena/roky],
+    sil:[sP+navic(2),sB],
+    med2:[prace(3)/2+navic(2),A*3/VYD*MED/2],
+    med1:[prace(2),A*2/VYD*MED]};
+  o.strop=((o.sil[0]+o.sil[1]-o.ja[0])*roky)/(A*2/VYD);
+  return o;
+}
+function lod(l,i){
+  var L=l.loa*10,D=l.p*10,v=function(x){return (x*L).toFixed(1)};
+  return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===vyb)+'" aria-label="Loď '+l.j+' metru"><svg viewBox="0 -208 '+L.toFixed(1)+' 246"><g fill="none" stroke="#5d7a86" stroke-width="1.6"><path d="M'+v(.5)+' -'+(L*1.38)+'L'+v(.985)+' -'+(L*.115)+'M'+v(.5)+' -'+(L*1.4)+'L'+v(.01)+' -'+(L*.09)+'"/></g><path d="M'+v(.5)+' -'+(L*.1)+'V-'+(L*1.4)+'M'+v(.5)+' -'+(L*.21)+'L'+v(.14)+' -'+(L*.2)+'" stroke="#31505c" stroke-width="3.4" fill="none"/><path d="M'+v(.49)+' -'+(L*.235)+'L'+v(.15)+' -'+(L*.225)+'" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M'+v(.26)+' -'+(L*.09)+'L'+v(.33)+' -'+(L*.142)+'H'+v(.6)+'L'+v(.7)+' -'+(L*.1)+'Z" fill="#dbe6e9" stroke="#7f98a1" stroke-width="1"/><path d="M0 -'+(L*.088)+'L'+L+' -'+(L*.118)+'L'+v(.955)+' 0H'+v(.03)+'Z" fill="#fff" stroke="#7f98a1" stroke-width="1"/><path d="M'+v(.03)+' 0H'+v(.955)+'C'+v(.8)+' '+(D*.36)+' '+v(.3)+' '+(D*.42)+' '+v(.03)+' 0Z" fill="#b6472f"/><path d="M'+v(.42)+' '+(D*.26)+'L'+v(.455)+' '+D+'H'+v(.585)+'L'+v(.57)+' '+(D*.26)+'Z" fill="#8f3622"/><path d="M'+v(.09)+' '+(D*.1)+'L'+v(.1)+' '+(D*.74)+'H'+v(.15)+'L'+v(.165)+' '+(D*.2)+'Z" fill="#8f3622"/></svg><span>'+l.j+NB+'m</span></button>';
+}
+function cena(){
+  var l=LODE[vyb],c=+$('kC').value,r=+$('kR').value,u=ucet(l,c,r,$('kJ').checked),rady=[u.ja,u.sil,u.med2,u.med1];
+  $('oC').textContent=c+NB+'€';$('oR').textContent=let_(r);
+  $('lodT').textContent='Plachetnice '+l.j+NB+'m, pod vodou má asi '+Math.round(u.A)+NB+'m². Na dvě vrstvy padne '+carka((Math.round(u.litru*10)/10).toFixed(1))+NB+'l.';
+  var max=Math.max.apply(null,rady.map(function(x){return x[0]+x[1]})),p=$('pasy').children,jm=['Tvůj nátěr','Silikon','Měď na 2 roky','Měď každý rok'],t='';
+  rady.forEach(function(x,i){
+    var q=p[i].querySelectorAll('i');
+    p[i].querySelector('b').textContent=des(x[0]+x[1]);
+    q[0].style.width=x[0]/max*98+'%';q[1].style.width=x[1]/max*98+'%';
+    q[0].dataset.t='jeřáb, mytí a práce '+des(x[0]);q[1].dataset.t='barva '+des(x[1]);
+    t+='<tr><td>'+jm[i]+'</td><td>'+cz(x[0])+'</td><td>'+cz(x[1])+'</td><td><b>'+cz(x[0]+x[1])+'</b></td></tr>';
+  });
+  $('tab').tBodies[0].innerHTML=t;
+  var s=Math.round(u.strop),v;
+  if(s<5)v='Když vydrží jen '+let_(r)+', vyjde dráž než silikon, i kdyby barva byla '+(s<=0?'':'skoro ')+'zadarmo. Rozhoduje výdrž, ne cena plechovky.';
+  else if(c<=s)v='Takhle je levnější než silikon. Vyrovnal by se mu až při ceně kolem '+cz(s)+NB+'€ za litr.';
+  else v='Takhle je dražší než silikon. Levnější by byl, kdyby litr stál pod '+cz(s)+NB+'€.';
+  $('veta').textContent=v;
+}
+$('lode').innerHTML=LODE.map(lod).join('');
+$('lode').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;vyb=+b.dataset.i;
+  [].forEach.call(this.children,function(x,i){x.setAttribute('aria-pressed',i===vyb)});cena();
+});
+['kM','kD','kV'].forEach(function(i){$(i).addEventListener('input',function(){vypln(this);desticky()});vypln($(i))});
+['kC','kR'].forEach(function(i){$(i).addEventListener('input',function(){vypln(this);cena()});vypln($(i))});
+$('kJ').addEventListener('change',cena);
+desticky();cena();
+
+/* popisek u pruhu: myš i ťuknutí */
+(function(){
+  var tip=null;
+  function pryc(){if(tip){tip.remove();tip=null}}
+  function ukaz(e){
+    var i=e.target.closest&&e.target.closest('.pas i');pryc();if(!i)return;
+    var k=$('cena'),a=k.getBoundingClientRect(),q=i.getBoundingClientRect();
+    tip=document.createElement('div');tip.className='tip';tip.textContent=i.dataset.t;k.appendChild(tip);
+    var s=tip.offsetWidth/2+8,x=Math.max(s,Math.min(a.width-s,q.left+q.width/2-a.left));
+    tip.style.left=x+'px';tip.style.top=q.top-a.top-5+'px';
+  }
+  $('pasy').addEventListener('pointerover',ukaz);$('pasy').addEventListener('click',ukaz);$('pasy').addEventListener('pointerleave',pryc);
+  addEventListener('scroll',pryc,{passive:true});
+})();
+
+/* vzkazy: WhatsApp s předepsaným textem, příjemce si vybere odesílatel (číslo na veřejnou stránku nepatří) */
+[].forEach.call(document.querySelectorAll('[data-wa]'),function(a){a.href='https://wa.me/?text='+encodeURIComponent(a.dataset.wa)});
+
+/* odpověď hlasem: nahrávka vznikne v telefonu a sama nikam neodejde, odešle ji až člověk přes sdílení.
+   Kde to prohlížeč neumí, vedou tlačítka rovnou do WhatsAppu. */
+(function(){
+  var d=$('vzk'),R=$('vzkR'),O=$('vzkO'),A=$('vzkA'),S=$('vzkS'),MR=window.MediaRecorder,md=navigator.mediaDevices;
+  if(!d.showModal||!MR||!md||!md.getUserMedia)return;
+  var AAC='audio/mp4;codecs=mp4a.40.2',mp4=MR.isTypeSupported(AAC),rec=null,proud=null,kusy=[],soubor=null,url=null,tik=0,od=0,jmeno='',zrus=false,umi=false;
+  function stav(x,veta){d.dataset.s=x;R.hidden=x==='hotovo';$('vzkH').hidden=x!=='hotovo';$('vzkT').hidden=x==='bezi';R.querySelector('b').textContent=x==='bezi'?'Ťukni, až domluvíš':'Namluvit';S.textContent=veta}
+  function vypni(){clearInterval(tik);if(proud){proud.getTracks().forEach(function(t){t.stop()});proud=null}}
+  function smaz(){vypni();if(url)URL.revokeObjectURL(url);url=soubor=null;A.removeAttribute('src')}
+  function klid(){smaz();stav('klid','Nahrávka zůstane v telefonu, dokud ji sama nepošleš.')}
+  function cas(s){return Math.floor(s/60)+':'+('0'+Math.floor(s%60)).slice(-2)}
+  function tikej(){var s=(Date.now()-od)/1000;S.textContent='Nahrávám '+cas(s);if(s>=300&&rec.state==='recording')rec.stop()}
+  async function wav(b){                                  /* kde není AAC (část Androidů), uložíme WAV, ten přehraje všechno */
+    var C=window.AudioContext||window.webkitAudioContext,c=new C(),z=await c.decodeAudioData(await b.arrayBuffer()),HZ=16000;c.close();
+    var o=new OfflineAudioContext(1,Math.ceil(z.duration*HZ),HZ),s=o.createBufferSource();s.buffer=z;s.connect(o.destination);s.start();
+    var p=(await o.startRendering()).getChannelData(0),n=p.length,v=new DataView(new ArrayBuffer(44+n*2));
+    [[0,'RIFF'],[8,'WAVE'],[12,'fmt '],[36,'data']].forEach(function(x){for(var k=0;k<4;k++)v.setUint8(x[0]+k,x[1].charCodeAt(k))});
+    [[4,36+n*2],[16,16],[24,HZ],[28,HZ*2],[40,n*2]].forEach(function(x){v.setUint32(x[0],x[1],true)});
+    [[20,1],[22,1],[32,2],[34,16]].forEach(function(x){v.setUint16(x[0],x[1],true)});
+    for(var i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,p[i]))*32767,true);
+    return new Blob([v.buffer],{type:'audio/wav'});
+  }
+  async function hotovo(){
+    vypni();if(zrus)return;
+    var b=new Blob(kusy,{type:rec.mimeType}),j=jmeno;
+    if(mp4)soubor=new File([b],j+'.m4a',{type:'audio/mp4'});
+    else try{soubor=new File([await wav(b)],j+'.wav',{type:'audio/wav'})}catch(e){soubor=new File([b],j+'.webm',{type:'audio/webm'})}
+    if(zrus)return;
+    url=URL.createObjectURL(soubor);A.src=url;
+    umi=!!(navigator.canShare&&navigator.canShare({files:[soubor]}));O.textContent=umi?'Poslat':'Stáhnout nahrávku';
+    stav('hotovo',umi?'Po ťuknutí na Poslat vyber WhatsApp a v něm Frantu.':'Tady ji prohlížeč neumí poslat rovnou. Stáhni ji a pošli Frantovi.');
+  }
+  R.addEventListener('click',async function(){
+    if(rec&&rec.state==='recording'){rec.stop();return}
+    try{proud=await md.getUserMedia({audio:true})}
+    catch(e){S.textContent='Stránka se nedostala k mikrofonu. Povol ho v prohlížeči, nebo to napiš.';return}
+    if(!d.open){vypni();return}
+    kusy=[];zrus=false;rec=new MR(proud,mp4?{mimeType:AAC}:{});
+    rec.ondataavailable=function(e){if(e.data.size)kusy.push(e.data)};rec.onstop=hotovo;rec.start();
+    od=Date.now();stav('bezi','');tikej();tik=setInterval(tikej,500);
+  });
+  O.addEventListener('click',async function(){
+    if(!umi){var a=document.createElement('a');a.href=url;a.download=soubor.name;a.click();return}
+    try{await navigator.share({files:[soubor]});S.textContent='Předáno. Kdyby to Frantovi nedorazilo, pošli to znovu.'}
+    catch(e){if(e.name!=='AbortError')S.textContent='Sdílení se neotevřelo. Zkus to znovu, nebo to napiš.'}
+  });
+  $('vzkZ').addEventListener('click',klid);
+  $('vzkX').addEventListener('click',function(){d.close()});
+  d.addEventListener('close',function(){zrus=true;if(rec&&rec.state==='recording')rec.stop();smaz()});
+  [].forEach.call(document.querySelectorAll('[data-wa]'),function(a){a.addEventListener('click',function(e){
+    e.preventDefault();$('vzkN').textContent=a.dataset.ot;$('vzkP').textContent=a.dataset.po;$('vzkT').href=a.href;
+    jmeno=('Baras '+a.dataset.ot).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/-$/,'');
+    klid();d.showModal();
+  })});
+})();
+
+/* která část stránky je vidět */
+(function(){
+  var L=[].slice.call(document.querySelectorAll('nav a')),S=L.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function kde(){var k=-1;S.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.4)k=i});L.forEach(function(a,i){a.classList.toggle('on',i===k)});
+    var o=$('odtebe').getBoundingClientRect(),v=document.querySelector('.vzkaz'),j=k<0?'':L[k].textContent;
+    v.classList.toggle('pryc',o.top<innerHeight-70&&o.bottom>0);
+    j=j==='Na tebe'?'':j;v.dataset.ot=j?'Vzkaz k části „'+j+'“':'Vzkaz Frantovi';
+    v.href='https://wa.me/?text='+encodeURIComponent(j?'Baras, k části „'+j+'“: ':'Baras: ')}
+  addEventListener('scroll',kde,{passive:true});addEventListener('resize',kde);kde();
+})();
+window.__baras={ucet:ucet,LODE:LODE};
+})();
+</script>
+</body>
+</html>
